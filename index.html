@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Creativity Boost - Level Up Your Creativity</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --text: #374151;
+            --text-light: #6b7280;
+            --border: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        body.light-mode {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.1);
+        }
+
+        .xp-bar {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .xp-bar-label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .xp-bar-container {
+            width: 150px;
+            height: 8px;
+            background: var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .xp-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.5s ease;
+            position: relative;
+        }
+
+        .xp-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Main Content */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: slideDown 1s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            animation: slideUp 1s ease 0.2s backwards;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideUp 1s ease 0.4s backwards;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 25px 30px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: scaleIn 0.5s ease backwards;
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+        .stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 35px -5px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+
+        /* Challenge Card */
+        .challenge-section {
+            margin: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+            text-align: center;
+        }
+
+        .challenge-card {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: var(--shadow-lg);
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .challenge-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--primary));
+            background-size: 200% 100%;
+            animation: gradientMove 3s linear infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 0%; }
+        }
+
+        .challenge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .challenge-type {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .challenge-timer {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-light);
+            font-size: 0.875rem;
+        }
+
+        .challenge-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .challenge-description {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .challenge-rewards {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .reward-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            background: var(--light);
+            border-radius: 15px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .reward-badge.xp {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .reward-badge.coins {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .challenge-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .challenge-actions .btn {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        /* Streak Tracker */
+        .streak-tracker {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            margin: 2rem 0;
+        }
+
+        .streak-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .streak-count {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .streak-label {
+            color: var(--text-light);
+        }
+
+        .streak-calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+        }
+
+        .streak-day {
+            aspect-ratio: 1;
+            border-radius: 10px;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+        }
+
+        .streak-day.completed {
+            background: linear-gradient(135deg, var(--success), #059669);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .streak-day.today {
+            border: 2px solid var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .gallery-info {
+            padding: 1.5rem;
+        }
+
+        .gallery-author {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .author-name {
+            font-weight: 600;
+        }
+
+        .gallery-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-engagement {
+            display: flex;
+            gap: 1rem;
+            color: var(--text-light);
+            font-size: 0.875rem;
+        }
+
+        .engagement-item {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        /* Dashboard */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .dashboard-card h3 {
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .achievement-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .achievement-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .achievement-item:hover {
+            background: #e0e7ff;
+            transform: translateX(5px);
+        }
+
+        .achievement-icon {
+            font-size: 2rem;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 15px;
+        }
+
+        .achievement-info h4 {
+            margin-bottom: 0.25rem;
+        }
+
+        .achievement-info p {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        .achievement-progress {
+            margin-top: 0.5rem;
+            height: 4px;
+            background: var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .achievement-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.5s ease;
+        }
+
+        /* Leaderboard */
+        .leaderboard-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .leaderboard-item:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .leaderboard-rank {
+            font-size: 1.5rem;
+            font-weight: bold;
+            width: 50px;
+            text-align: center;
+        }
+
+        .leaderboard-rank.top {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .leaderboard-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1;
+        }
+
+        .leaderboard-score {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* Auth Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-header h2 {
+            font-size: 1.75rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--dark);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .form-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            color: var(--text-light);
+            position: relative;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40%;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .divider::before {
+            left: 0;
+        }
+
+        .divider::after {
+            right: 0;
+        }
+
+        .social-login {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .social-btn:hover {
+            border-color: var(--primary);
+            background: var(--light);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 2rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 3000;
+            animation: slideIn 0.5s ease;
+            max-width: 400px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(500px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .notification.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .notification.error {
+            border-left: 4px solid var(--danger);
+        }
+
+        .notification.info {
+            border-left: 4px solid var(--primary);
+        }
+
+        .notification-icon {
+            font-size: 2rem;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text);
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: var(--shadow-lg);
+            padding: 1rem;
+            z-index: 999;
+            animation: slideDown 0.3s ease;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 1rem;
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu a:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        /* Submission Form */
+        .submission-form {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .upload-area {
+            border: 3px dashed var(--border);
+            border-radius: 15px;
+            padding: 3rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: var(--light);
+        }
+
+        .upload-area.drag-over {
+            border-color: var(--primary);
+            background: #dbeafe;
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+            transition: all 0.3s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .xp-bar {
+                display: none;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .challenge-card {
+                padding: 2rem;
+            }
+
+            .challenge-title {
+                font-size: 1.5rem;
+            }
+
+            .notification {
+                right: 1rem;
+                left: 1rem;
+                max-width: none;
+            }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            position: fixed;
+            left: 50%;
+            animation: confetti-fall 3s linear forwards;
+            z-index: 9999;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Profile Page */
+        .profile-header {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .profile-avatar-large {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .profile-stat {
+            text-align: center;
+        }
+
+        .profile-stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .profile-stat-label {
+            color: var(--text-light);
+            font-size: 0.875rem;
+        }
+
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .badge-item {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .badge-item:hover {
+            background: #dbeafe;
+            transform: translateY(-5px);
+        }
+
+        .badge-item.locked {
+            opacity: 0.5;
+        }
+
+        .badge-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-name {
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="nav">
+        <div class="nav-container">
+            <div class="logo" onclick="navigateTo('home')">
+                <div class="logo-icon">🎨</div>
+                <span>Daily Creativity Boost</span>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="#" onclick="navigateTo('home')">Home</a>
+                <a href="#" onclick="navigateTo('dashboard')">Dashboard</a>
+                <a href="#" onclick="navigateTo('gallery')">Gallery</a>
+                <a href="#" onclick="navigateTo('leaderboard')">Leaderboard</a>
+                <a href="#" onclick="navigateTo('about')">About</a>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            <div class="user-info" id="userInfo">
+                <div class="xp-bar">
+                    <div class="xp-bar-label">Level <span id="userLevel">1</span></div>
+                    <div class="xp-bar-container">
+                        <div class="xp-bar-fill" id="xpBarFill" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="user-avatar" onclick="navigateTo('profile')" id="userAvatar">?</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#" onclick="navigateTo('home'); toggleMobileMenu()">Home</a>
+        <a href="#" onclick="navigateTo('dashboard'); toggleMobileMenu()">Dashboard</a>
+        <a href="#" onclick="navigateTo('gallery'); toggleMobileMenu()">Gallery</a>
+        <a href="#" onclick="navigateTo('leaderboard'); toggleMobileMenu()">Leaderboard</a>
+        <a href="#" onclick="navigateTo('about'); toggleMobileMenu()">About</a>
+        <a href="#" onclick="navigateTo('profile'); toggleMobileMenu()">Profile</a>
+    </div>
+
+    <!-- Home Page -->
+    <div id="homePage" class="page active">
+        <div class="hero">
+            <h1>🎨 Unleash Your Creativity Daily</h1>
+            <p>Join thousands of creators completing daily challenges, earning rewards, and leveling up their skills</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="openAuthModal('signup')">Start Your Journey</button>
+                <button class="btn btn-secondary" onclick="navigateTo('about')">Learn More</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-number" id="totalUsers">12,847</div>
+                    <div class="stat-label">Active Creators</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✨</div>
+                    <div class="stat-number" id="totalSubmissions">45,392</div>
+                    <div class="stat-label">Creations Shared</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-number" id="longestStreak">127</div>
+                    <div class="stat-label">Longest Streak</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-number" id="totalBadges">28</div>
+                    <div class="stat-label">Badges Available</div>
+                </div>
+            </div>
+
+            <!-- Today's Challenge -->
+            <div class="challenge-section">
+                <h2 class="section-title">🌟 Today's Challenge</h2>
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <span class="challenge-type" id="challengeType">Drawing</span>
+                        <div class="challenge-timer">
+                            <span>⏰</span>
+                            <span id="challengeTimer">23:45:12</span>
+                        </div>
+                    </div>
+                    <h3 class="challenge-title" id="challengeTitle">Draw Your Perfect Morning</h3>
+                    <p class="challenge-description" id="challengeDescription">
+                        Create an illustration that captures what your ideal morning looks like. 
+                        Use any medium - digital, pencil, watercolor, or mixed media. 
+                        Focus on the details that make you happy!
+                    </p>
+                    <div class="challenge-rewards">
+                        <div class="reward-badge xp">
+                            <span>⚡</span>
+                            <span>+250 XP</span>
+                        </div>
+                        <div class="reward-badge coins">
+                            <span>🪙</span>
+                            <span>+50 Coins</span>
+                        </div>
+                    </div>
+                    <div class="challenge-actions">
+                        <button class="btn btn-primary" onclick="startChallenge()">Start Challenge</button>
+                        <button class="btn btn-secondary" onclick="navigateTo('gallery')">View Gallery</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Streak Tracker -->
+            <div class="streak-tracker">
+                <div class="streak-header">
+                    <div class="streak-count" id="streakCount">7</div>
+                    <div class="streak-label">Day Streak 🔥</div>
+                </div>
+                <div class="streak-calendar" id="streakCalendar"></div>
+            </div>
+
+            <!-- Community Highlights -->
+            <div class="challenge-section">
+                <h2 class="section-title">🎭 Community Highlights</h2>
+                <div class="gallery-grid" id="homeGallery"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboardPage" class="page">
+        <div class="container">
+            <h1 style="color: white; margin-bottom: 2rem;">📊 Your Dashboard</h1>
+            <div class="dashboard-grid">
+                <div>
+                    <div class="dashboard-card" style="margin-bottom: 2rem;">
+                        <h3>🎯 Current Challenge</h3>
+                        <div id="dashboardChallenge"></div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>🏆 Recent Achievements</h3>
+                        <div class="achievement-list" id="achievementList"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="dashboard-card" style="margin-bottom: 2rem;">
+                        <h3>📈 Your Progress</h3>
+                        <div id="progressStats"></div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>🎁 Daily Bonus</h3>
+                        <div style="text-align: center; padding: 2rem;">
+                            <div style="font-size: 4rem; margin-bottom: 1rem;">🎁</div>
+                            <button class="btn btn-primary" onclick="claimDailyBonus()">Claim Bonus</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Page -->
+    <div id="galleryPage" class="page">
+        <div class="container">
+            <h1 style="color: white; margin-bottom: 2rem;">🎨 Community Gallery</h1>
+            <div class="gallery-grid" id="galleryGrid"></div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn btn-primary" onclick="loadMoreGallery()">Load More</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Page -->
+    <div id="leaderboardPage" class="page">
+        <div class="container">
+            <h1 style="color: white; margin-bottom: 2rem;">🏆 Leaderboard</h1>
+            <div class="dashboard-card">
+                <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                    <button class="btn btn-primary btn-small" onclick="switchLeaderboard('all')">All Time</button>
+                    <button class="btn btn-secondary btn-small" onclick="switchLeaderboard('week')">This Week</button>
+                    <button class="btn btn-secondary btn-small" onclick="switchLeaderboard('month')">This Month</button>
+                </div>
+                <div class="leaderboard-list" id="leaderboardList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="aboutPage" class="page">
+        <div class="container">
+            <div class="dashboard-card" style="max-width: 800px; margin: 0 auto;">
+                <h1 style="margin-bottom: 2rem;">✨ About Daily Creativity Boost</h1>
+                <p style="font-size: 1.125rem; line-height: 1.8; margin-bottom: 2rem;">
+                    Welcome to <strong>Daily Creativity Boost</strong>, where creativity meets gamification! 
+                    We believe that everyone has creative potential waiting to be unlocked.
+                </p>
+                <h2 style="margin-top: 2rem; margin-bottom: 1rem;">🎯 Our Mission</h2>
+                <p style="line-height: 1.8; margin-bottom: 2rem;">
+                    To inspire and motivate people to practice creativity daily through fun challenges, 
+                    supportive community interaction, and rewarding progress tracking.
+                </p>
+                <h2 style="margin-top: 2rem; margin-bottom: 1rem;">🌟 Features</h2>
+                <div class="achievement-list">
+                    <div class="achievement-item">
+                        <div class="achievement-icon">🎨</div>
+                        <div class="achievement-info">
+                            <h4>Daily Challenges</h4>
+                            <p>Fresh creative prompts every day across multiple categories</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">🎮</div>
+                        <div class="achievement-info">
+                            <h4>Gamification</h4>
+                            <p>Earn XP, level up, unlock badges, and climb the leaderboard</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">👥</div>
+                        <div class="achievement-info">
+                            <h4>Community</h4>
+                            <p>Share your work, get inspired, and connect with fellow creators</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">🔥</div>
+                        <div class="achievement-info">
+                            <h4>Streak System</h4>
+                            <p>Build consistency with daily streaks and bonus rewards</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div id="profilePage" class="page">
+        <div class="container">
+            <div class="profile-header">
+                <div class="profile-avatar-large" id="profileAvatar">?</div>
+                <h1 id="profileName">Creative Explorer</h1>
+                <p style="color: var(--text-light); margin-top: 0.5rem;">Member since <span id="memberSince">Today</span></p>
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <div class="profile-stat-number" id="profileLevel">1</div>
+                        <div class="profile-stat-label">Level</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-number" id="profileXP">0</div>
+                        <div class="profile-stat-label">Total XP</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-number" id="profileStreak">0</div>
+                        <div class="profile-stat-label">Day Streak</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-number" id="profileSubmissions">0</div>
+                        <div class="profile-stat-label">Submissions</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>🏆 Badge Collection</h3>
+                <div class="badges-grid" id="badgesGrid"></div>
+            </div>
+
+            <div class="dashboard-card" style="margin-top: 2rem;">
+                <h3>📝 Recent Submissions</h3>
+                <div class="gallery-grid" id="profileSubmissions"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="authModalTitle">Sign Up</h2>
+                <button class="modal-close" onclick="closeAuthModal()">✕</button>
+            </div>
+            <form id="authForm" onsubmit="handleAuth(event)">
+                <div class="form-group">
+                    <label for="authName">Name</label>
+                    <input type="text" id="authName" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="authEmail">Email</label>
+                    <input type="email" id="authEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="authPassword">Password</label>
+                    <input type="password" id="authPassword" placeholder="Enter your password" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <span id="authSubmitText">Create Account</span>
+                    </button>
+                    <div class="divider">or</div>
+                    <div class="social-login">
+                        <button type="button" class="social-btn" onclick="socialLogin('google')">
+                            🔍 Google
+                        </button>
+                        <button type="button" class="social-btn" onclick="socialLogin('github')">
+                            💻 GitHub
+                        </button>
+                    </div>
+                    <p style="text-align: center; color: var(--text-light); margin-top: 1rem;">
+                        <span id="authSwitchText">Already have an account?</span>
+                        <a href="#" onclick="switchAuthMode(); return false;" style="color: var(--primary); font-weight: 600;">
+                            <span id="authSwitchLink">Sign In</span>
+                        </a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Challenge Modal -->
+    <div class="modal" id="challengeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🎨 Submit Your Creation</h2>
+                <button class="modal-close" onclick="closeChallengeModal()">✕</button>
+            </div>
+            <div class="submission-form">
+                <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+                    <div class="upload-icon">📁</div>
+                    <p>Click to upload or drag and drop</p>
+                    <p style="color: var(--text-light); font-size: 0.875rem; margin-top: 0.5rem;">
+                        PNG, JPG or GIF up to 10MB
+                    </p>
+                </div>
+                <input type="file" id="fileInput" style="display: none;" accept="image/*" onchange="handleFileSelect(event)">
+                <div class="form-group">
+                    <label for="submissionTitle">Title</label>
+                    <input type="text" id="submissionTitle" placeholder="Give your creation a title" required>
+                </div>
+                <div class="form-group">
+                    <label for="submissionDescription">Description</label>
+                    <textarea id="submissionDescription" placeholder="Tell us about your creative process..."></textarea>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="submitChallenge()">
+                    Submit Challenge
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game State
+        const gameState = {
+            user: null,
+            currentPage: 'home',
+            challenges: [],
+            gallery: [],
+            leaderboard: [],
+            notifications: [],
+            authMode: 'signup'
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadGameState();
+            initializeApp();
+            updateUI();
+            startTimers();
+            generateMockData();
+        });
+
+        function loadGameState() {
+            const saved = localStorage.getItem('creativityBoostState');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                gameState.user = parsed.user;
+                if (gameState.user) {
+                    document.getElementById('authName').style.display = 'none';
+                }
+            } else {
+                gameState.user = createGuestUser();
+            }
+        }
+
+        function saveGameState() {
+            localStorage.setItem('creativityBoostState', JSON.stringify({
+                user: gameState.user
+            }));
+        }
+
+        function createGuestUser() {
+            return {
+                id: 'guest_' + Date.now(),
+                name: 'Creative Explorer',
+                email: '',
+                avatar: '?',
+                level: 1,
+                xp: 0,
+                totalXP: 0,
+                coins: 0,
+                streak: 0,
+                submissions: 0,
+                badges: [],
+                lastLogin: new Date().toISOString(),
+                joinDate: new Date().toISOString()
+            };
+        }
+
+        function initializeApp() {
+            // Set up drag and drop
+            const uploadArea = document.getElementById('uploadArea');
+            if (uploadArea) {
+                uploadArea.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    uploadArea.classList.add('drag-over');
+                });
+                uploadArea.addEventListener('dragleave', () => {
+                    uploadArea.classList.remove('drag-over');
+                });
+                uploadArea.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    uploadArea.classList.remove('drag-over');
+                    handleFileSelect({ target: { files: e.dataTransfer.files } });
+                });
+            }
+
+            // Generate challenges
+            generateChallenges();
+            renderStreak();
+        }
+
+        function generateChallenges() {
+            const types = ['Drawing', 'Writing', 'Photography', 'Design', 'Music'];
+            const titles = [
+                'Draw Your Perfect Morning',
+                'Write a Short Story About Time Travel',
+                'Capture the Beauty of Shadows',
+                'Design Your Dream App Interface',
+                'Compose a 30-Second Melody'
+            ];
+            const descriptions = [
+                'Create an illustration that captures what your ideal morning looks like. Use any medium - digital, pencil, watercolor, or mixed media. Focus on the details that make you happy!',
+                'Write a creative story involving time travel. Maximum 500 words. Make it engaging and thought-provoking!',
+                'Take photos that showcase interesting shadow patterns. Play with light, angles, and composition.',
+                'Design a beautiful and intuitive interface for your dream mobile app. Focus on user experience.',
+                'Create a short musical piece that evokes a specific emotion. Any instrument or digital tool is welcome!'
+            ];
+
+            gameState.challenges = types.map((type, i) => ({
+                id: i + 1,
+                type,
+                title: titles[i],
+                description: descriptions[i],
+                xpReward: 250,
+                coinReward: 50,
+                deadline: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
+            }));
+        }
+
+        function generateMockData() {
+            // Generate gallery items
+            const emojis = ['🎨', '🖼️', '📷', '✨', '🌈', '🎭', '🎪', '🎬', '🎸', '🎹'];
+            const names = ['Alex', 'Sam', 'Jordan', 'Casey', 'Morgan', 'Taylor', 'Riley', 'Quinn'];
+            const titles = [
+                'Sunset Dreams',
+                'Abstract Thoughts',
+                'Urban Poetry',
+                'Nature\'s Canvas',
+                'Digital Wonderland',
+                'Midnight Inspiration',
+                'Creative Flow',
+                'Artistic Expression'
+            ];
+
+            gameState.gallery = Array.from({ length: 20 }, (_, i) => ({
+                id: i + 1,
+                emoji: emojis[Math.floor(Math.random() * emojis.length)],
+                title: titles[Math.floor(Math.random() * titles.length)],
+                author: names[Math.floor(Math.random() * names.length)],
+                likes: Math.floor(Math.random() * 500) + 50,
+                comments: Math.floor(Math.random() * 100) + 10,
+                timestamp: new Date(Date.now() - Math.random() * 7 * 24 * 60 * 60 * 1000).toISOString()
+            }));
+
+            // Generate leaderboard
+            gameState.leaderboard = names.map((name, i) => ({
+                rank: i + 1,
+                name,
+                avatar: name[0],
+                score: 10000 - i * 500,
+                level: 10 - i
+            }));
+
+            renderHomeGallery();
+            renderGallery();
+            renderLeaderboard();
+        }
+
+        function updateUI() {
+            if (!gameState.user) return;
+
+            // Update user info
+            document.getElementById('userAvatar').textContent = gameState.user.avatar;
+            document.getElementById('userLevel').textContent = gameState.user.level;
+            
+            // Update XP bar
+            const xpForNextLevel = gameState.user.level * 1000;
+            const xpProgress = (gameState.user.xp / xpForNextLevel) * 100;
+            document.getElementById('xpBarFill').style.width = xpProgress + '%';
+
+            // Update profile
+            document.getElementById('profileAvatar').textContent = gameState.user.avatar;
+            document.getElementById('profileName').textContent = gameState.user.name;
+            document.getElementById('profileLevel').textContent = gameState.user.level;
+            document.getElementById('profileXP').textContent = gameState.user.totalXP;
+            document.getElementById('profileStreak').textContent = gameState.user.streak;
+            document.getElementById('profileSubmissions').textContent = gameState.user.submissions;
+            document.getElementById('streakCount').textContent = gameState.user.streak;
+            
+            const joinDate = new Date(gameState.user.joinDate);
+            document.getElementById('memberSince').textContent = joinDate.toLocaleDateString();
+
+            renderAchievements();
+            renderBadges();
+        }
+
+        function renderStreak() {
+            const calendar = document.getElementById('streakCalendar');
+            const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+            const today = new Date().getDay();
+            
+            calendar.innerHTML = days.map((day, i) => {
+                const dayNum = (i + 1) % 7;
+                const isToday = dayNum === today;
+                const isCompleted = i < gameState.user.streak;
+                let classes = 'streak-day';
+                if (isToday) classes += ' today';
+                if (isCompleted) classes += ' completed';
+                return `<div class="${classes}">${day}</div>`;
+            }).join('');
+        }
+
+        function renderHomeGallery() {
+            const container = document.getElementById('homeGallery');
+            const items = gameState.gallery.slice(0, 6);
+            container.innerHTML = items.map(item => createGalleryItemHTML(item)).join('');
+        }
+
+        function renderGallery() {
+            const container = document.getElementById('galleryGrid');
+            container.innerHTML = gameState.gallery.map(item => createGalleryItemHTML(item)).join('');
+        }
+
+        function createGalleryItemHTML(item) {
+            return `
+                <div class="gallery-item" onclick="likeGalleryItem(${item.id})">
+                    <div class="gallery-image">${item.emoji}</div>
+                    <div class="gallery-info">
+                        <div class="gallery-author">
+                            <div class="author-avatar">${item.author[0]}</div>
+                            <span class="author-name">${item.author}</span>
+                        </div>
+                        <div class="gallery-title">${item.title}</div>
+                        <div class="gallery-engagement">
+                            <div class="engagement-item">
+                                <span>❤️</span>
+                                <span>${item.likes}</span>
+                            </div>
+                            <div class="engagement-item">
+                                <span>💬</span>
+                                <span>${item.comments}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderLeaderboard() {
+            const container = document.getElementById('leaderboardList');
+            container.innerHTML = gameState.leaderboard.map(user => `
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank ${user.rank <= 3 ? 'top' : ''}">#${user.rank}</div>
+                    <div class="leaderboard-user">
+                        <div class="user-avatar">${user.avatar}</div>
+                        <div>
+                            <div style="font-weight: 600;">${user.name}</div>
+                            <div style="font-size: 0.875rem; color: var(--text-light);">Level ${user.level}</div>
+                        </div>
+                    </div>
+                    <div class="leaderboard-score">${user.score.toLocaleString()} XP</div>
+                </div>
+            `).join('');
+        }
+
+        function renderAchievements() {
+            const container = document.getElementById('achievementList');
+            const achievements = [
+                { icon: '🎯', name: 'First Step', desc: 'Complete your first challenge', progress: gameState.user.submissions > 0 ? 100 : 0, max: 100 },
+                { icon: '🔥', name: 'Week Warrior', desc: 'Maintain a 7-day streak', progress: Math.min(gameState.user.streak / 7 * 100, 100), max: 100 },
+                { icon: '⭐', name: 'Level Up', desc: 'Reach Level 5', progress: Math.min(gameState.user.level / 5 * 100, 100), max: 100 },
+                { icon: '💎', name: 'Master Creator', desc: 'Submit 100 challenges', progress: Math.min(gameState.user.submissions / 100 * 100, 100), max: 100 }
+            ];
+
+            container.innerHTML = achievements.map(ach => `
+                <div class="achievement-item">
+                    <div class="achievement-icon">${ach.icon}</div>
+                    <div class="achievement-info">
+                        <h4>${ach.name}</h4>
+                        <p>${ach.desc}</p>
+                        <div class="achievement-progress">
+                            <div class="achievement-progress-fill" style="width: ${ach.progress}%"></div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderBadges() {
+            const container = document.getElementById('badgesGrid');
+            const badges = [
+                { icon: '🎨', name: 'Artist', unlocked: gameState.user.submissions >= 1 },
+                { icon: '🔥', name: 'Streak Master', unlocked: gameState.user.streak >= 7 },
+                { icon: '⭐', name: 'Rising Star', unlocked: gameState.user.level >= 5 },
+                { icon: '💎', name: 'Diamond', unlocked: gameState.user.submissions >= 50 },
+                { icon: '🏆', name: 'Champion', unlocked: gameState.user.level >= 10 },
+                { icon: '👑', name: 'Legend', unlocked: gameState.user.submissions >= 100 }
+            ];
+
+            container.innerHTML = badges.map(badge => `
+                <div class="badge-item ${badge.unlocked ? '' : 'locked'}">
+                    <div class="badge-icon">${badge.unlocked ? badge.icon : '🔒'}</div>
+                    <div class="badge-name">${badge.name}</div>
+                </div>
+            `).join('');
+        }
+
+        function startTimers() {
+            // Update challenge timer
+            setInterval(() => {
+                const now = new Date();
+                const tomorrow = new Date(now);
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                tomorrow.setHours(0, 0, 0, 0);
+                const diff = tomorrow - now;
+                
+                const hours = Math.floor(diff / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                const timer = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                const timerElement = document.getElementById('challengeTimer');
+                if (timerElement) {
+                    timerElement.textContent = timer;
+                }
+            }, 1000);
+        }
+
+        // Navigation
+        function navigateTo(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(page + 'Page').classList.add('active');
+            gameState.currentPage = page;
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        }
+
+        // Auth
+        function openAuthModal(mode) {
+            gameState.authMode = mode;
+            updateAuthModal();
+            document.getElementById('authModal').classList.add('active');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.remove('active');
+        }
+
+        function switchAuthMode() {
+            gameState.authMode = gameState.authMode === 'signup' ? 'login' : 'signup';
+            updateAuthModal();
+        }
+
+        function updateAuthModal() {
+            const isSignup = gameState.authMode === 'signup';
+            document.getElementById('authModalTitle').textContent = isSignup ? 'Sign Up' : 'Sign In';
+            document.getElementById('authSubmitText').textContent = isSignup ? 'Create Account' : 'Sign In';
+            document.getElementById('authSwitchText').textContent = isSignup ? 'Already have an account?' : "Don't have an account?";
+            document.getElementById('authSwitchLink').textContent = isSignup ? 'Sign In' : 'Sign Up';
+            document.getElementById('authName').parentElement.style.display = isSignup ? 'block' : 'none';
+        }
+
+        function handleAuth(e) {
+            e.preventDefault();
+            const name = document.getElementById('authName').value || 'Creative Explorer';
+            const email = document.getElementById('authEmail').value;
+            
+            gameState.user = {
+                ...gameState.user,
+                name,
+                email,
+                avatar: name[0].toUpperCase()
+            };
+            
+            saveGameState();
+            updateUI();
+            closeAuthModal();
+            showNotification('success', `Welcome, ${name}! 🎉`, 'Your creative journey begins now!');
+            createConfetti();
+        }
+
+        function socialLogin(provider) {
+            showNotification('info', 'Demo Mode', `${provider} login would connect here in production`);
+            const name = `${provider.charAt(0).toUpperCase() + provider.slice(1)} User`;
+            gameState.user = {
+                ...gameState.user,
+                name,
+                avatar: name[0]
+            };
+            saveGameState();
+            updateUI();
+            closeAuthModal();
+        }
+
+        // Challenge Actions
+        function startChallenge() {
+            if (!gameState.user.email) {
+                openAuthModal('signup');
+                showNotification('info', 'Sign Up Required', 'Create an account to start challenges!');
+                return;
+            }
+            document.getElementById('challengeModal').classList.add('active');
+        }
+
+        function closeChallengeModal() {
+            document.getElementById('challengeModal').classList.remove('active');
+        }
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                showNotification('success', 'File Selected', `${file.name} ready to upload!`);
+            }
+        }
+
+        function submitChallenge() {
+            const title = document.getElementById('submissionTitle').value;
+            const description = document.getElementById('submissionDescription').value;
+            
+            if (!title) {
+                showNotification('error', 'Missing Title', 'Please provide a title for your submission');
+                return;
+            }
+
+            // Award XP and coins
+            gameState.user.xp += 250;
+            gameState.user.totalXP += 250;
+            gameState.user.coins += 50;
+            gameState.user.submissions++;
+            gameState.user.streak++;
+
+            // Check for level up
+            const xpForNextLevel = gameState.user.level * 1000;
+            if (gameState.user.xp >= xpForNextLevel) {
+                gameState.user.level++;
+                gameState.user.xp -= xpForNextLevel;
+                showNotification('success', '🎊 Level Up!', `You reached Level ${gameState.user.level}!`);
+                createConfetti();
+            }
+
+            saveGameState();
+            updateUI();
+            closeChallengeModal();
+            showNotification('success', '🎉 Challenge Complete!', 'You earned +250 XP and +50 Coins!');
+            
+            // Reset form
+            document.getElementById('submissionTitle').value = '';
+            document.getElementById('submissionDescription').value = '';
+        }
+
+        function claimDailyBonus() {
+            const lastClaim = localStorage.getItem('lastBonusClaim');
+            const today = new Date().toDateString();
+            
+            if (lastClaim === today) {
+                showNotification('info', 'Already Claimed', 'Come back tomorrow for another bonus!');
+                return;
+            }
+
+            gameState.user.xp += 100;
+            gameState.user.totalXP += 100;
+            gameState.user.coins += 25;
+            
+            localStorage.setItem('lastBonusClaim', today);
+            saveGameState();
+            updateUI();
+            showNotification('success', '🎁 Daily Bonus!', 'You earned +100 XP and +25 Coins!');
+            createConfetti();
+        }
+
+        function likeGalleryItem(id) {
+            const item = gameState.gallery.find(i => i.id === id);
+            if (item) {
+                item.likes++;
+                renderGallery();
+                renderHomeGallery();
+                showNotification('success', '❤️ Liked!', 'Your support means a lot to the creator!');
+            }
+        }
+
+        function loadMoreGallery() {
+            showNotification('info', 'Loading...', 'More amazing creations coming up!');
+        }
+
+        function switchLeaderboard(type) {
+            showNotification('info', 'Switching View', `Showing ${type} leaderboard`);
+        }
+
+        // Notifications
+        function showNotification(type, title, message) {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            
+            const icons = {
+                success: '✅',
+                error: '❌',
+                info: 'ℹ️',
+                warning: '⚠️'
+            };
+            
+            notification.innerHTML = `
+                <div class="notification-icon">${icons[type]}</div>
+                <div>
+                    <div style="font-weight: 600;">${title}</div>
+                    <div style="font-size: 0.875rem; color: var(--text-light);">${message}</div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideIn 0.5s ease reverse';
+                setTimeout(() => notification.remove(), 500);
+            }, 3000);
+        }
+
+        // Confetti
+        function createConfetti() {
+            const colors = ['#6366f1', '#ec4899', '#10b981', '#f59e0b'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        // Sound Effects (using Web Audio API)
+        function playSound(type) {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            if (type === 'success') {
+                oscillator.frequency.value = 523.25; // C5
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+            }
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.5);
+        }
+    </script>
+</body>
+</html>
